@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Give Robux</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0f1117;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:350px;
+    background:#181c25;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 0 20px rgba(0,255,150,0.15);
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    border-radius:20px;
+    margin:auto;
+    display:block;
+    object-fit:cover;
+    border:2px solid #2cff9f;
+}
+
+h1{
+    text-align:center;
+    margin-top:15px;
+    margin-bottom:25px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    color:#bdbdbd;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    background:#252b38;
+    color:white;
+    margin-bottom:15px;
+}
+
+.usernameDisplay{
+    color:#2cff9f;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:12px;
+    background:#2cff9f;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+.result{
+    margin-top:20px;
+    text-align:center;
+    display:none;
+}
+
+.success{
+    font-size:22px;
+    color:#2cff9f;
+    font-weight:bold;
+}
+
+.waiting{
+    margin-top:10px;
+    color:#d0d0d0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Thay logo.png bằng ảnh của bạn -->
+    <img src="logo.png" class="logo">
+
+    <h1>Give Robux</h1>
+
+    <label>Username</label>
+    <input type="text" id="username" placeholder="Enter Username">
+
+    <div class="usernameDisplay" id="displayUser">
+        @Username
+    </div>
+
+    <label>Robux Amount</label>
+    <input type="number" id="robux" placeholder="Enter Robux Amount">
+
+    <button onclick="submitRequest()">
+        Done
+    </button>
+
+    <div class="result" id="result">
+        <div class="success">
+            ✅ Done Robux
+        </div>
+
+        <div class="waiting">
+            Waiting 6-12 hour
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+const usernameInput = document.getElementById("username");
+const displayUser = document.getElementById("displayUser");
+
+usernameInput.addEventListener("input", () => {
+
+    let username = usernameInput.value.trim();
+
+    if(username === ""){
+        displayUser.textContent = "@Username";
+    }else{
+        displayUser.textContent = "@" + username;
+    }
+
+});
+
+function submitRequest(){
+
+    let username = document.getElementById("username").value.trim();
+    let robux = document.getElementById("robux").value.trim();
+
+    if(username === ""){
+        alert("Please enter username.");
+        return;
+    }
+
+    if(robux === "" || Number(robux) <= 0){
+        alert("Please enter robux amount.");
+        return;
+    }
+
+    document.getElementById("result").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
